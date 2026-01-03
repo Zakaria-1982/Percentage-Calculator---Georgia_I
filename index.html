@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>პროცენტის კალკულატორი</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="topbar">
+      <div class="lang-switch">
+        <span id="langLabel">ენა / Language</span>
+        <select id="langSelect" aria-label="Language selector">
+          <option value="ka" selected>ქართული</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="brand">
+      <div class="logo">%</div>
+      <div class="brand-text">
+        <h1 class="app-title" id="appTitle">პროცენტის კალკულატორი</h1>
+        <p class="app-subtitle" id="appSubtitle">სწრაფი გამოთვლები — ლარებში და პროცენტებში</p>
+      </div>
+    </div>
+
+    <div class="page-title">
+      <h2 id="blockHeading">აირჩიე ბლოკი</h2>
+      <p class="subtitle" id="blockSubtitle">მონიშნე ქვემოდან სასურველი გამოთვლა და გაიხსნება მხოლოდ ის ნაწილი.</p>
+    </div>
+
+    <div class="chips" aria-label="მახასიათებლები">
+      <span class="chip" id="chipMoney">ლარი</span>
+      <span class="chip">%</span>
+      <span class="chip" id="chipDecimals">2 ათწილადი</span>
+      <span class="chip" id="chipFast">სწრაფი გამოთვლა</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Block selector -->
+    <section class="card selector-card">
+      <div class="selector-title" id="selectorTitle">ბლოკის არჩევა</div>
+
+      <div class="block-picker" role="radiogroup" aria-label="Choose a block">
+        <button class="pick-btn active" type="button" data-block="b1" role="radio" aria-checked="true" id="pickB1">
+          1) რამდენია Y ლარის X%-ი?
+        </button>
+
+        <button class="pick-btn" type="button" data-block="b2" role="radio" aria-checked="false" id="pickB2">
+          2) რისი X%-ია Y ლარი?
+        </button>
+
+        <button class="pick-btn" type="button" data-block="b3" role="radio" aria-checked="false" id="pickB3">
+          3) Y ლარი X ლარის რამდენი %-ია?
+        </button>
+
+        <button class="pick-btn" type="button" data-block="b4" role="radio" aria-checked="false" id="pickB4">
+          4) პროცენტის განაწილება პროპორციულად
+        </button>
+
+        <button class="pick-btn" type="button" data-block="b5" role="radio" aria-checked="false" id="pickB5">
+          5) ფასდაკლების პროცენტის გამოთვლა
+        </button>
+
+        <button class="pick-btn" type="button" data-block="b6" role="radio" aria-checked="false" id="pickB6">
+          6) ფასზე პროცენტის დამატება
+        </button>
+
+        <button class="pick-btn" type="button" data-block="b7" role="radio" aria-checked="false" id="pickB7">
+          7) ფასნამატი და მარჟა — განსხვავება
+        </button>
+      </div>
+
+      <div class="selector-hint" id="selectorHint">შენიშვნა: ეკრანზე გამოჩნდება მხოლოდ მონიშნული ბლოკი.</div>
+    </section>
+
+    <!-- ===================== BLOCK 1 ===================== -->
+    <section class="card panel active" id="panelB1" data-panel="b1">
+      <div class="block-head">
+        <h3 class="block-title" id="b1TitleSmall">ბლოკი 1</h3>
+        <div class="block-q" id="b1Question">რამდენია Y ლარის X%-ი?</div>
+      </div>
+
+      <div class="info">
+        <div class="info-row">
+          <div class="info-title" id="b1CondTitle">პირობა</div>
+          <div class="info-text" id="b1CondText">
+            შეიყვანე თანხა <strong>Y ლარი</strong> და პროცენტი <strong>X%</strong>.
+            შედეგი ითვლება ფორმულით: <strong>Y × X / 100</strong>.
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-title" id="b1ExTitle">მაგალითი</div>
+          <div class="info-text" id="b1ExText">დააჭირე მაგალითს, რომ ავტომატურად ჩაისვას ველებში:</div>
+          <div class="example-buttons">
+            <button class="ex-btn" type="button" data-y="150" data-x="25" id="b1Ex1">150 ლარის 25%</button>
+            <button class="ex-btn" type="button" data-y="500" data-x="30" id="b1Ex2">500 ლარის 30%</button>
+            <button class="ex-btn" type="button" data-y="1250" data-x="17" id="b1Ex3">1250 ლარის 17%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span id="b1LabelY">თანხა (Y) — ლარი</span>
+          <input id="b1AmountY" inputmode="decimal" placeholder="მაგ: 150" />
+        </label>
+
+        <label class="field">
+          <span id="b1LabelX">პროცენტი (X%)</span>
+          <input id="b1PercentX" inputmode="decimal" placeholder="მაგ: 25" />
+        </label>
+      </div>
+
+      <div class="result">
+        <div class="result-title" id="b1ResultTitle">შედეგი</div>
+        <div class="result-row">
+          <span class="result-label" id="b1AnswerLabel">პასუხი</span>
+          <strong id="b1Answer" class="answer-green">—</strong>
+        </div>
+        <div class="hint" id="b1Hint">შეიყვანე თანხა (Y) და პროცენტი (X).</div>
+      </div>
+    </section>
+
+    <!-- ===================== BLOCK 2 ===================== -->
+    <section class="card panel" id="panelB2" data-panel="b2">
+      <div class="block-head">
+        <h3 class="block-title" id="b2TitleSmall">ბლოკი 2</h3>
+        <div class="block-q" id="b2Question">რისი X%-ია Y ლარი?</div>
+      </div>
+
+      <div class="info">
+        <div class="info-row">
+          <div class="info-title" id="b2CondTitle">პირობა</div>
+          <div class="info-text" id="b2CondText">
+            თუ <strong>Y ლარი</strong> არის რომელიმე თანხის <strong>X%</strong>,
+            მაშინ მთლიანი თანხა ითვლება ასე: <strong>Base = Y / (X/100)</strong>.
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-title" id="b2ExTitle">მაგალითი</div>
+          <div class="info-text" id="b2ExText">დააჭირე მაგალითს, რომ ავტომატურად ჩაისვას ველებში:</div>
+          <div class="example-buttons">
+            <button class="ex-btn" type="button" data-part="150" data-x="20" id="b2Ex1">რისი 20%-ია 150 ლარი?</button>
+            <button class="ex-btn" type="button" data-part="200" data-x="18" id="b2Ex2">რისი 18%-ია 200 ლარი?</button>
+            <button class="ex-btn" type="button" data-part="4000" data-x="38" id="b2Ex3">რისი 38%-ია 4000 ლარი?</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span id="b2LabelY">თანხა (Y) — ლარი</span>
+          <input id="b2PartY" inputmode="decimal" placeholder="მაგ: 150" />
+        </label>
+
+        <label class="field">
+          <span id="b2LabelX">პროცენტი (X%)</span>
+          <input id="b2PercentX" inputmode="decimal" placeholder="მაგ: 20" />
+        </label>
+      </div>
+
+      <div class="result">
+        <div class="result-title" id="b2ResultTitle">შედეგი</div>
+        <div class="result-row">
+          <span class="result-label" id="b2AnswerLabel">პასუხი</span>
+          <strong id="b2Answer" class="answer-green">—</strong>
+        </div>
+        <div class="hint" id="b2Hint">შეიყვანე Y და X% (0% არ შეიძლება).</div>
+      </div>
+    </section>
+
+    <!-- ===================== BLOCK 3 ===================== -->
+    <section class="card panel" id="panelB3" data-panel="b3">
+      <div class="block-head">
+        <h3 class="block-title" id="b3TitleSmall">ბლოკი 3</h3>
+        <div class="block-q" id="b3Question">Y ლარი X ლარის რამდენი %-ია?</div>
+      </div>
+
+      <div class="info">
+        <div class="info-row">
+          <div class="info-title" id="b3CondTitle">პირობა</div>
+          <div class="info-text" id="b3CondText">
+            თუ გინდა გაიგო <strong>Y ლარი</strong> არის <strong>X ლარის</strong> რამდენი პროცენტი,
+            ფორმულაა: <strong>% = (Y / X) × 100</strong>.
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-title" id="b3ExTitle">მაგალითი</div>
+          <div class="info-text" id="b3ExText">დააჭირე მაგალითს, რომ ავტომატურად ჩაისვას ველებში:</div>
+          <div class="example-buttons">
+            <button class="ex-btn" type="button" data-part="20" data-whole="1350" id="b3Ex1">20 ლარი 1350 ლარის რამდენი %-ია?</button>
+            <button class="ex-btn" type="button" data-part="36" data-whole="137" id="b3Ex2">36 ლარი 137 ლარის რამდენი %-ია?</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span id="b3LabelY">Y — ლარი</span>
+          <input id="b3PartY" inputmode="decimal" placeholder="მაგ: 20" />
+        </label>
+
+        <label class="field">
+          <span id="b3LabelX">X — ლარი</span>
+          <input id="b3WholeX" inputmode="decimal" placeholder="მაგ: 1350" />
+        </label>
+      </div>
+
+      <div class="result">
+        <div class="result-title" id="b3ResultTitle">შედეგი</div>
+        <div class="result-row">
+          <span class="result-label" id="b3AnswerLabel">პასუხი</span>
+          <strong id="b3Answer" class="answer-green">—</strong>
+        </div>
+        <div class="hint" id="b3Hint">შეიყვანე Y და X (X არ უნდა იყოს 0).</div>
+      </div>
+    </section>
+
+    <!-- ===================== BLOCK 4 ===================== -->
+    <section class="card panel" id="panelB4" data-panel="b4">
+      <div class="block-head">
+        <h3 class="block-title" id="b4TitleSmall">ბლოკი 4</h3>
+        <div class="block-q" id="b4Question">პროცენტის განაწილება პროპორციულად</div>
+      </div>
+
+      <div class="info">
+        <div class="info-row">
+          <div class="info-title" id="b4CondTitle">პირობა</div>
+          <div class="info-text" id="b4CondText">
+            შეიყვანე დამატებითი ხარჯი და მონაწილეები მათი „წონით“ (მაგ: შეძენილი თანხა).
+            თითოეულის წილი დაითვლება პროპორციულად და დაემატება თავდაპირველ თანხას.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span id="b4TotalLabel">დამატებითი ხარჯი — ლარი</span>
+          <input id="b4Total" inputmode="decimal" placeholder="მაგ: 100" />
+        </label>
+      </div>
+
+      <div class="subhead">
+        <div class="subhead-left">
+          <strong id="b4PeopleTitle">მონაწილეები</strong>
+          <span class="muted" id="b4PeopleHint">შეიყვანე სახელი და წონა (მაგ: თანხა)</span>
+        </div>
+        <button class="btn" id="b4AddPerson" type="button">+ დამატება</button>
+      </div>
+
+      <div class="people" id="b4PeopleList"></div>
+
+      <div class="result">
+        <div class="result-title" id="b4ResultTitle">შედეგი</div>
+
+        <div class="result-row">
+          <span class="result-label" id="b4PctSumLabel">პროცენტების ჯამი</span>
+          <strong id="b4PctSum" class="answer-green">—</strong>
+        </div>
+
+        <div class="result-row">
+          <span class="result-label" id="b4OrigSumLabel">თავდაპირველი ჯამი</span>
+          <strong id="b4OrigSum">—</strong>
+        </div>
+
+        <div class="result-row">
+          <span class="result-label" id="b4ExtraSumLabel">დამატებითი ხარჯი</span>
+          <strong id="b4ExtraSum">—</strong>
+        </div>
+
+        <div class="result-row">
+          <span class="result-label" id="b4GrandSumLabel">საბოლოო ჯამი</span>
+          <strong id="b4GrandSum">—</strong>
+        </div>
+
+        <div class="hint" id="b4Hint">მინიმუმ ერთი მონაწილე და წონების ჯამი &gt; 0.</div>
+      </div>
+
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th id="b4ThName">სახელი</th>
+              <th class="right" id="b4ThOrig">თავდაპირველი</th>
+              <th class="right" id="b4ThPct">% წილი</th>
+              <th class="right" id="b4ThAdd">დამატებული</th>
+              <th class="right" id="b4ThNew">ახალი ჯამი</th>
+            </tr>
+          </thead>
+          <tbody id="b4Results">
+            <tr><td colspan="5" class="muted" id="b4Empty">შეიყვანე მონაცემები...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== BLOCK 5 ===================== -->
+    <section class="card panel" id="panelB5" data-panel="b5">
+      <div class="block-head">
+        <h3 class="block-title" id="b5TitleSmall">ბლოკი 5</h3>
+        <div class="block-q" id="b5Question">ფასდაკლების პროცენტის გამოთვლა</div>
+      </div>
+
+      <div class="info">
+        <div class="info-row">
+          <div class="info-title" id="b5CondTitle">პირობა</div>
+          <div class="info-text" id="b5CondText">
+            შეიყვანე თავდაპირველი თანხა (Y) და ფასდაკლება (X%). შედეგში ნახავ ფასდაკლებას ლარში და თანხას ფასდაკლების შემდეგ.
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-title" id="b5ExTitle">მაგალითი</div>
+          <div class="info-text" id="b5ExText">დააჭირე მაგალითს, რომ ავტომატურად ჩაისვას ველებში:</div>
+          <div class="example-buttons">
+            <button class="ex-btn" type="button" data-y="1000" data-x="15" id="b5Ex1">1000 ლარი და 15%</button>
+            <button class="ex-btn" type="button" data-y="250" data-x="10" id="b5Ex2">250 ლარი და 10%</button>
+            <button class="ex-btn" type="button" data-y="799.99" data-x="20" id="b5Ex3">799.99 ლარი და 20%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span id="b5LabelY">თავდაპირველი თანხა (Y) — ლარი</span>
+          <input id="b5AmountY" inputmode="decimal" placeholder="მაგ: 1000" />
+        </label>
+
+        <label class="field">
+          <span id="b5LabelX">ფასდაკლება (X%) — 0–100</span>
+          <input id="b5PercentX" inputmode="decimal" placeholder="მაგ: 15" />
+        </label>
+      </div>
+
+      <div class="result">
+        <div class="result-title" id="b5ResultTitle">შედეგი</div>
+
+        <div class="result-row">
+          <span class="result-label" id="b5DiscountLabel">ფასდაკლება</span>
+          <strong id="b5DiscountAmount">—</strong>
+        </div>
+
+        <div class="result-row">
+          <span class="result-label" id="b5FinalLabel">ფასდაკლების შემდეგ</span>
+          <strong id="b5FinalAmount" class="answer-green">—</strong>
+        </div>
+
+        <div class="hint" id="b5Hint">შეიყვანე Y და X% (0–100).</div>
+      </div>
+    </section>
+
+    <!-- ===================== BLOCK 6 ===================== -->
+    <section class="card panel" id="panelB6" data-panel="b6">
+      <div class="block-head">
+        <h3 class="block-title" id="b6TitleSmall">ბლოკი 6</h3>
+        <div class="block-q" id="b6Question">ფასზე პროცენტის დამატება</div>
+      </div>
+
+      <div class="info">
+        <div class="info-row">
+          <div class="info-title" id="b6CondTitle">პირობა</div>
+          <div class="info-text" id="b6CondText">
+            შეიყვანე თავდაპირველი თანხა (Y) და ფასნამატი (X%). შედეგში ნახავ ფასნამატს ლარში და საბოლოო თანხას დამატების შემდეგ.
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-title" id="b6ExTitle">მაგალითი</div>
+          <div class="info-text" id="b6ExText">დააჭირე მაგალითს, რომ ავტომატურად ჩაისვას ველებში:</div>
+          <div class="example-buttons">
+            <button class="ex-btn" type="button" data-y="1000" data-x="15" id="b6Ex1">1000 ლარი და 15%</button>
+            <button class="ex-btn" type="button" data-y="250" data-x="10" id="b6Ex2">250 ლარი და 10%</button>
+            <button class="ex-btn" type="button" data-y="799.99" data-x="20" id="b6Ex3">799.99 ლარი და 20%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span id="b6LabelY">თავდაპირველი თანხა (Y) — ლარი</span>
+          <input id="b6AmountY" inputmode="decimal" placeholder="მაგ: 1000" />
+        </label>
+
+        <label class="field">
+          <span id="b6LabelX">ფასნამატი (X%) — 0–100</span>
+          <input id="b6PercentX" inputmode="decimal" placeholder="მაგ: 15" />
+        </label>
+      </div>
+
+      <div class="result">
+        <div class="result-title" id="b6ResultTitle">შედეგი</div>
+
+        <div class="result-row">
+          <span class="result-label" id="b6MarkupLabel">ფასნამატი თანხაში</span>
+          <strong id="b6MarkupAmount">—</strong>
+        </div>
+
+        <div class="result-row">
+          <span class="result-label" id="b6FinalLabel">საბოლოო თანხა</span>
+          <strong id="b6FinalAmount" class="answer-green">—</strong>
+        </div>
+
+        <div class="hint" id="b6Hint">შეიყვანე Y და X% (0–100).</div>
+      </div>
+    </section>
+
+    <!-- ===================== BLOCK 7 ===================== -->
+    <section class="card panel" id="panelB7" data-panel="b7">
+      <div class="block-head">
+        <h3 class="block-title" id="b7TitleSmall">ბლოკი 7</h3>
+        <div class="block-q" id="b7Question">ფასნამატი და მარჟა — განსხვავება</div>
+      </div>
+
+      <div class="info">
+        <div class="info-row">
+          <div class="info-title" id="b7InfoTitle">განმარტება</div>
+          <div class="info-text" id="b7InfoText">
+            <div>
+              <strong>ფასნამატი (Markup)</strong> არის ის პროცენტული ოდენობა, რომელიც ემატება პროდუქტის <strong>თვითღირებულებას</strong>, რათა მივიღოთ საბოლოო გასაყიდი ფასი.<br/>
+              <strong>მარჟა (Margin)</strong> გვიჩვენებს, თუ გასაყიდი ფასის რა ნაწილს შეადგენს <strong>მოგება</strong>.
+            </div>
+            <div class="b7-key" id="b7KeyDiff">
+              <strong>მთავარი განსხვავება ამ ორ ცნებას შორის არის ის, რომ ფასნამატი გამოითვლება თვითღირებულებიდან, ხოლო მარჟა — გასაყიდი ფასიდან.</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-title" id="b7ModeTitle">რეჟიმის არჩევა</div>
+          <div class="mode-toggle" role="tablist" aria-label="Mode switch">
+            <button class="mode-btn active" type="button" data-mode="markup" id="b7ModeMarkup" role="tab" aria-selected="true">
+              ვიცი ფასნამატი (Markup%) → ვიპოვო მარჟა
+            </button>
+            <button class="mode-btn" type="button" data-mode="margin" id="b7ModeMargin" role="tab" aria-selected="false">
+              ვიცი მარჟა (Margin%) → ვიპოვო ფასნამატი
+            </button>
+          </div>
+          <div class="hint" id="b7ModeHint">აირჩიე ერთი რეჟიმი — მეორე პროცენტი ავტომატურად დაითვლება.</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-title" id="b7ExTitle">მაგალითი</div>
+
+          <div class="example-buttons" id="b7ExamplesMarkup">
+            <button class="ex-btn" type="button" data-cost="100" data-pct="25" id="b7ExM1">თვითღირებულება 100, ფასნამატი 25%</button>
+            <button class="ex-btn" type="button" data-cost="250" data-pct="10" id="b7ExM2">თვითღირებულება 250, ფასნამატი 10%</button>
+            <button class="ex-btn" type="button" data-cost="799.99" data-pct="20" id="b7ExM3">თვითღირებულება 799.99, ფასნამატი 20%</button>
+
+            <!-- Business scenario -->
+            <button class="ex-btn" type="button" data-cost="60" data-pct="40" id="b7ExM4">მაღაზია: თვითღირებულება 60, ფასნამატი 40%</button>
+          </div>
+
+          <div class="example-buttons hidden" id="b7ExamplesMargin">
+            <button class="ex-btn" type="button" data-cost="100" data-pct="20" id="b7ExG1">თვითღირებულება 100, მარჟა 20%</button>
+            <button class="ex-btn" type="button" data-cost="250" data-pct="15" id="b7ExG2">თვითღირებულება 250, მარჟა 15%</button>
+            <button class="ex-btn" type="button" data-cost="799.99" data-pct="25" id="b7ExG3">თვითღირებულება 799.99, მარჟა 25%</button>
+
+            <!-- Business scenarios -->
+            <button class="ex-btn" type="button" data-cost="12" data-pct="30" id="b7ExG4">კაფე: თვითღირებულება 12, მარჟა 30%</button>
+            <button class="ex-btn" type="button" data-cost="250" data-pct="15" id="b7ExG5">გროსისტი: თვითღირებულება 250, მარჟა 15%</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <label class="field">
+          <span id="b7LabelCost">თვითღირებულება (Cost) — ლარი</span>
+          <input id="b7Cost" inputmode="decimal" placeholder="მაგ: 100" />
+        </label>
+
+        <label class="field" id="b7MarkupField">
+          <span id="b7LabelMarkup">ფასნამატი (Markup%) — 0–100</span>
+          <input id="b7Markup" inputmode="decimal" placeholder="მაგ: 25" />
+        </label>
+
+        <label class="field hidden" id="b7MarginField">
+          <span id="b7LabelMargin">მარჟა (Margin%) — 0–99.99</span>
+          <input id="b7Margin" inputmode="decimal" placeholder="მაგ: 20" />
+        </label>
+      </div>
+
+      <div class="result">
+        <div class="result-title" id="b7ResultTitle">შედეგი</div>
+
+        <div class="result-row">
+          <span class="result-label" id="b7PriceLabel">გასაყიდი ფასი</span>
+          <strong id="b7Price" class="answer-green">—</strong>
+        </div>
+
+        <div class="result-row">
+          <span class="result-label" id="b7ProfitLabel">მოგება (თანხაში)</span>
+          <strong id="b7Profit">—</strong>
+        </div>
+
+        <div class="result-row">
+          <span class="result-label" id="b7MarkupOutLabel">ფასნამატი</span>
+          <strong id="b7MarkupOut">—</strong>
+        </div>
+
+        <div class="result-row">
+          <span class="result-label" id="b7MarginOutLabel">მარჟა</span>
+          <strong id="b7MarginOut">—</strong>
+        </div>
+
+        <div class="hint" id="b7Hint">შეიყვანე თვითღირებულება და ერთ-ერთი პროცენტი.</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small id="footerTip">Tip: შეგიძლია ჩაწერო 12,5 ან 12.5 — ორივე იმუშავებს.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
